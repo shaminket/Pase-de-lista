@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-11-27",
+  "status": "OK",
+  "totalGroupsProcessed": 6,
+  "totalStudentsValid": 326,
+  "duplicateAccounts": 0,
+  "invalidAccounts": 0,
+  "groupsSummary": [
+    {
+      "group": "408",
+      "sourceFile": "0408-1403 - Lista de Asistencia.pdf",
+      "declaredTotal": 56,
+      "extractedTotal": 56,
+      "match": true
+    },
+    {
+      "group": "409",
+      "sourceFile": "0409-1403 - Lista de Asistencia.pdf",
+      "declaredTotal": 57,
+      "extractedTotal": 57,
+      "match": true
+    },
+    {
+      "group": "410",
+      "sourceFile": "0410-1403 - Lista de Asistencia.pdf",
+      "declaredTotal": 56,
+      "extractedTotal": 56,
+      "match": true
+    },
+    {
+      "group": "415",
+      "sourceFile": "0415-1403 - Lista de Asistencia.pdf",
+      "declaredTotal": 55,
+      "extractedTotal": 55,
+      "match": true
+    },
+    {
+      "group": "516",
+      "sourceFile": "0516-1504 - Lista de Asistencia.pdf",
+      "declaredTotal": 52,
+      "extractedTotal": 52,
+      "match": true
+    },
+    {
+      "group": "614",
+      "sourceFile": "0614-1617 - Lista de Asistencia.pdf",
+      "declaredTotal": 50,
+      "extractedTotal": 50,
+      "match": true
+    }
+  ],
+  "errors": []
+}

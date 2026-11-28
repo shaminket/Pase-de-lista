@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0071E3"/>
+  <!-- Cuerpo principal del pergamino -->
+  <path d="M168 128 H364 C384 128 398 142 398 162 C398 182 384 196 364 196 H344 V352 C344 374 326 392 304 392 H148 C128 392 114 378 114 358 C114 338 128 324 148 324 H168 V168 C168 146 186 128 208 128 Z" fill="#FFFFFF"/>
+  <!-- Rollo superior derecho (detalle de profundidad sutil) -->
+  <path d="M344 128 H364 C384 128 398 142 398 162 C398 182 384 196 364 196 H344 V128 Z" fill="#DCEBFB"/>
+  <!-- Rollo inferior izquierdo (detalle de profundidad sutil) -->
+  <path d="M114 358 C114 338 128 324 148 324 H168 V392 H148 C128 392 114 378 114 358 Z" fill="#DCEBFB"/>
+  <!-- Líneas minimalistas de texto en el pergamino -->
+  <rect x="202" y="192" width="108" height="16" rx="8" fill="#0071E3"/>
+  <rect x="202" y="232" width="108" height="16" rx="8" fill="#0071E3" opacity="0.72"/>
+  <rect x="202" y="272" width="76" height="16" rx="8" fill="#0071E3" opacity="0.48"/>
+  <!-- Marca de verificación sutil (asistencia) -->
+  <circle cx="298" cy="336" r="24" fill="#0071E3"/>
+  <path d="M287 336 L295 344 L310 328" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

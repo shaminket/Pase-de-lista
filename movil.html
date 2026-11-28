@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Asistencia Móvil — ENP 4 UNAM</title>
+  <meta name="theme-color" content="#0071E3">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/movil.css">
+</head>
+<body class="movil-view">
+  <header class="movil-header">
+    <div class="movil-header-row">
+      <a class="movil-back" href="index.html" aria-label="Volver a grupos">←</a>
+      <div class="movil-group-badge">
+        <span id="groupNumberTitle" class="movil-group-num">---</span>
+      </div>
+      <input id="datePicker" class="movil-date-input" type="date" aria-label="Fecha de asistencia">
+    </div>
+
+    <div class="movil-top-actions">
+      <button id="dynamicListBtn" type="button" class="btn">Lista dinámica</button>
+      <button id="downloadPdfBtn" type="button" class="btn btn-primary">Descargar PDF</button>
+    </div>
+  </header>
+
+  <section class="movil-summary" aria-label="Conteos del día">
+    <div class="movil-stat presente">
+      <strong id="statPresente">0</strong>
+      <span>Presentes</span>
+    </div>
+    <div class="movil-stat retardo">
+      <strong id="statRetardo">0</strong>
+      <span>Retardos</span>
+    </div>
+    <div class="movil-stat ausente">
+      <strong id="statAusente">0</strong>
+      <span>Ausentes</span>
+    </div>
+    <div class="movil-stat">
+      <strong id="statPendiente">0</strong>
+      <span>Pendientes</span>
+    </div>
+  </section>
+
+  <!-- Pestaña 1: Lista vertical (una sola mano) -->
+  <main id="tabPanel-lista" class="movil-tab-panel">
+    <div class="movil-search-wrap">
+      <input
+        id="searchInput"
+        class="movil-search"
+        type="search"
+        placeholder="Buscar alumno o cuenta..."
+        aria-label="Buscar estudiante"
+      >
+    </div>
+
+    <div class="movil-filters" role="group" aria-label="Filtrar lista">
+      <button type="button" class="movil-filter-chip active" data-filter="ALL">Todos</button>
+      <button type="button" class="movil-filter-chip" data-filter="PENDIENTE">Pendientes</button>
+      <button type="button" class="movil-filter-chip" data-filter="PRESENTE">Presentes</button>
+      <button type="button" class="movil-filter-chip" data-filter="RETARDO">Retardos</button>
+      <button type="button" class="movil-filter-chip" data-filter="AUSENTE">Ausentes</button>
+    </div>
+
+    <div id="movilStudentList" class="movil-student-list"></div>
+  </main>
+
+  <!-- Pestaña 2: Escáner -->
+  <section id="tabPanel-escaner" class="movil-tab-panel hidden" aria-label="Escáner de códigos">
+    <div class="movil-scanner-box">
+      <div class="panel-header" style="margin-bottom:14px">
+        <span class="panel-title">Escáner de credencial</span>
+        <button id="scannerFocusPill" type="button" class="scanner-status-pill active">
+          <span class="dot"></span> Listo
+        </button>
+      </div>
+
+      <form id="scannerForm" novalidate onsubmit="return false;">
+        <input
+          id="scannerInput"
+          class="movil-scanner-input"
+          type="text"
+          inputmode="numeric"
+          enterkeyhint="done"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Código de barras y Enter..."
+          aria-label="Código de barras"
+        >
+
+        <div class="movil-scan-actions">
+          <button type="button" class="btn active" data-scan-mode="PRESENTE">Presente</button>
+          <button type="button" class="btn" data-scan-mode="RETARDO">Retardo</button>
+        </div>
+
+        <button id="scanSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;min-height:48px;font-size:15px;margin-bottom:14px">
+          Registrar código
+        </button>
+      </form>
+
+      <div id="scanFeedback" class="scan-feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Pestaña 3: Historial y Respaldos -->
+  <section id="tabPanel-historial" class="movil-tab-panel hidden" aria-label="Historial y respaldos">
+    <h2 class="panel-title" style="margin:4px 0 10px">Fechas registradas</h2>
+    <div id="historyList" class="movil-history-list"></div>
+
+    <div class="movil-utility-stack">
+      <button id="backupBtn" type="button" class="btn">Exportar / Importar respaldo</button>
+      <button id="clearDayBtn" type="button" class="btn btn-danger">Limpiar asistencia de hoy</button>
+      <button id="switchViewBtn" type="button" class="btn">Cambiar a vista Mac</button>
+    </div>
+  </section>
+
+  <!-- Navegación inferior fija -->
+  <nav class="movil-bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="movil-nav-btn active" data-mobile-tab="lista">
+      <span class="movil-nav-indicator"></span>
+      <span>Lista</span>
+    </button>
+    <button type="button" class="movil-nav-btn" data-mobile-tab="escaner">
+      <span class="movil-nav-indicator"></span>
+      <span>Escáner</span>
+    </button>
+    <button type="button" class="movil-nav-btn" data-mobile-tab="historial">
+      <span class="movil-nav-indicator"></span>
+      <span>Historial</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Lista Dinámica Aleatoria -->
+  <div id="dynamicModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dynamicModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="dynamicModalTitle" class="modal-title">Lista dinámica</h2>
+        <button id="dynamicCloseBtn" type="button" class="modal-close" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="dynamic-progress-row">
+        <span id="dynamicProgressText">0 de 0 estudiantes</span>
+        <span id="dynamicProgressPct">0%</span>
+      </div>
+      <div class="dynamic-progress-track">
+        <div id="dynamicProgressFill" class="dynamic-progress-fill" style="width:0%"></div>
+      </div>
+
+      <div id="dynamicPausedBanner" class="dynamic-paused-banner hidden">
+        Sesión en pausa. Presione «Continuar» para seguir.
+      </div>
+
+      <div id="dynamicStudentCard" class="dynamic-student-card"></div>
+
+      <div id="dynamicActionsRow" class="dynamic-actions">
+        <button type="button" class="dynamic-action-btn presente" data-dynamic-status="PRESENTE">Presente</button>
+        <button type="button" class="dynamic-action-btn retardo" data-dynamic-status="RETARDO">Retardo</button>
+        <button type="button" class="dynamic-action-btn ausente" data-dynamic-status="AUSENTE">Ausente</button>
+      </div>
+
+      <div class="dynamic-controls">
+        <div style="display:flex;gap:8px">
+          <button id="dynamicPrevBtn" type="button" class="btn">← Anterior</button>
+          <button id="dynamicPauseBtn" type="button" class="btn">Pausar</button>
+        </div>
+        <button id="dynamicFinishBtn" type="button" class="btn btn-primary">Finalizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Respaldos -->
+  <div id="backupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="backupModalTitle" class="modal-title">Respaldos locales</h2>
+        <button id="backupCloseBtn" type="button" class="modal-close" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="backup-section">
+        <h3>Exportar respaldo</h3>
+        <button id="exportBackupBtn" type="button" class="btn btn-primary" style="width:100%;min-height:44px">Descargar JSON</button>
+      </div>
+
+      <div class="backup-section">
+        <h3>Importar respaldo</h3>
+        <div style="margin-bottom:10px;font-size:13px;color:var(--text-secondary)">
+          <label style="display:inline-flex;align-items:center;gap:6px">
+            <input id="replaceOnImport" type="checkbox">
+            Reemplazar historial actual
+          </label>
+        </div>
+        <input id="importBackupInput" type="file" accept="application/json,.json" style="width:100%">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmación -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-sheet" style="max-width:400px">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirmar</h2>
+      </div>
+      <p id="confirmMessage" style="margin:0 0 20px;font-size:14px;color:var(--text-secondary)"></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button id="confirmCancelBtn" type="button" class="btn" style="min-height:44px">Cancelar</button>
+        <button id="confirmAcceptBtn" type="button" class="btn btn-danger" style="min-height:44px">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data/students/index.js"></script>
+  <script src="data/students/408.js"></script>
+  <script src="data/students/409.js"></script>
+  <script src="data/students/410.js"></script>
+  <script src="data/students/415.js"></script>
+  <script src="data/students/516.js"></script>
+  <script src="data/students/614.js"></script>
+  <script src="assets/logos-data.js"></script>
+  <script src="js/device-detection.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/barcode.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="js/dynamic-list.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.ENP4.App.init('movil');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0071E3">
+  <title>Asistencia — ENP Plantel 4 UNAM</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+  <main class="home-shell">
+    <header class="institutional-header">
+      <div class="logo-box">
+        <img src="assets/enp4-logo.png" alt="Escuela Nacional Preparatoria Plantel 4">
+      </div>
+      <div class="header-center">
+        <h1>Control de Asistencia</h1>
+        <p>Escuela Nacional Preparatoria · Plantel 4 · UNAM</p>
+      </div>
+      <div class="logo-box">
+        <img src="assets/unam-logo.png" alt="Universidad Nacional Autónoma de México">
+      </div>
+    </header>
+
+    <section class="year-section" aria-labelledby="year4Title">
+      <div class="year-header">
+        <span class="year-dot azul" aria-hidden="true"></span>
+        <h2 id="year4Title" class="year-title">Cuarto Año</h2>
+      </div>
+      <div class="groups-grid">
+        <a class="group-tile azul" href="grupos/408.html" data-group="408">
+          <span class="group-number">408</span>
+          <span class="group-meta" data-count="408">Historia Universal III</span>
+        </a>
+        <a class="group-tile azul" href="grupos/409.html" data-group="409">
+          <span class="group-number">409</span>
+          <span class="group-meta" data-count="409">Historia Universal III</span>
+        </a>
+        <a class="group-tile azul" href="grupos/410.html" data-group="410">
+          <span class="group-number">410</span>
+          <span class="group-meta" data-count="410">Historia Universal III</span>
+        </a>
+        <a class="group-tile azul" href="grupos/415.html" data-group="415">
+          <span class="group-number">415</span>
+          <span class="group-meta" data-count="415">Historia Universal III</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="year-section" aria-labelledby="year5Title">
+      <div class="year-header">
+        <span class="year-dot morado" aria-hidden="true"></span>
+        <h2 id="year5Title" class="year-title">Quinto Año</h2>
+      </div>
+      <div class="groups-grid">
+        <a class="group-tile morado" href="grupos/516.html" data-group="516">
+          <span class="group-number">516</span>
+          <span class="group-meta" data-count="516">Historia de México II</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="year-section" aria-labelledby="year6Title">
+      <div class="year-header">
+        <span class="year-dot neutro" aria-hidden="true"></span>
+        <h2 id="year6Title" class="year-title">Sexto Año</h2>
+      </div>
+      <div class="groups-grid">
+        <a class="group-tile neutro" href="grupos/614.html" data-group="614">
+          <span class="group-number">614</span>
+          <span class="group-meta" data-count="614">Historia de la Cultura</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="home-footer">
+      <span id="detectedLabel">Ciclo 2026-2027 · Datos locales</span>
+      <div class="mode-switch-inline" role="group" aria-label="Interfaz">
+        <span>Vista:</span>
+        <button type="button" data-view-mode="auto">Auto</button>
+        <button type="button" data-view-mode="mac">Mac</button>
+        <button type="button" data-view-mode="movil">Celular</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data/students/index.js"></script>
+  <script src="js/device-detection.js"></script>
+  <script src="js/database.js"></script>
+  <script>
+    (async function () {
+      const caps = window.ENP4.Device.detectCapabilities();
+      const label = document.getElementById('detectedLabel');
+
+      function syncModeButtons() {
+        const current = window.ENP4.Device.getOverride();
+        document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.viewMode === current);
+        });
+        const effective = window.ENP4.Device.getTargetExperience();
+        label.textContent = `Ciclo 2026-2027 · Interfaz: ${effective === 'movil' ? 'Celular' : 'Mac'} (${current === 'auto' ? 'automática' : 'manual'})`;
+      }
+
+      document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.ENP4.Device.setOverride(btn.dataset.viewMode);
+          syncModeButtons();
+        });
+      });
+
+      syncModeButtons();
+
+      try {
+        const index = await window.ENP4.DB.loadGroupsIndex();
+        for (const g of index.groups || []) {
+          const el = document.querySelector(`[data-count="${g.group}"]`);
+          if (el) el.textContent = `${g.totalStudents} alumnos`;
+        }
+      } catch (_) {
+        // Si se abre sin servidor local, conserva etiquetas estáticas
+      }
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
