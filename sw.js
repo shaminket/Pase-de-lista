@@ -3,7 +3,7 @@
    Soporte offline y carga rápida con rutas relativas (./) para GitHub Pages
    ========================================================================== */
 
-const CACHE_NAME = 'enp4-asistencia-v1';
+const CACHE_NAME = 'enp4-asistencia-v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -13,6 +13,8 @@ const PRECACHE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './legal/aviso-de-privacidad.html',
+  './legal/terminos-y-condiciones.html',
 
   './grupos/408.html',
   './grupos/409.html',

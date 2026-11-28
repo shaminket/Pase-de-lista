@@ -683,3 +683,123 @@ button:disabled {
 .toast.success { background: #14532D; }
 .toast.warning { background: #92400E; }
 .toast.error { background: #991B1B; }
+
+/* ==========================================================================
+   Enlaces y páginas legales (discretos, misma tipografía y paleta)
+   ========================================================================== */
+
+.legal-footer-links {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.legal-footer-links a {
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+.legal-footer-links a:hover,
+.legal-footer-links a:focus-visible {
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
+
+.legal-doc {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.legal-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.legal-top-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.legal-top-nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.legal-doc h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.legal-subtitle {
+  margin: 6px 0 28px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.legal-doc section {
+  margin-bottom: 24px;
+}
+
+.legal-doc h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.legal-doc p,
+.legal-doc li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.legal-doc p {
+  margin: 0 0 10px;
+}
+
+.legal-doc ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.legal-doc li {
+  margin-bottom: 4px;
+}
+
+.legal-doc-footer {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.legal-doc-footer a {
+  color: var(--text-tertiary);
+  text-decoration: none;
+}
+
+.legal-doc-footer a:hover {
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
